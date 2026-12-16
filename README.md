@@ -445,18 +445,16 @@ Recommended Chunking Strategy
 </td>
 <td valign="top" width="33%">
 
-**ML & NLP**
-- Sentence Transformers
-- PyTorch
+**Retrieval & Evaluation**
+- scikit-learn (TF-IDF vectors, cosine similarity)
 - NumPy
-- Scikit-learn
 
 **Document Processing**
-- PyMuPDF
+- pypdf
 - python-docx
 
 **Chunking**
-- LangChain Text Splitters
+- Custom fixed, recursive, sentence and token chunkers (no external library)
 
 </td>
 <td valign="top" width="33%">
@@ -513,6 +511,8 @@ npm run dev
 ```
 
 - Frontend: `http://localhost:5173`
+- In development the frontend calls `/api`, which Vite proxies to the backend on `127.0.0.1:8000`.
+- Production builds read the backend URL from `VITE_API_BASE_URL` (set in `frontend/.env.production`; override it in the hosting dashboard if needed).
 
 ---
 
@@ -523,6 +523,8 @@ Run backend tests from the `backend` directory:
 ```bash
 pytest
 ```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs the backend tests and a frontend production build on every push and pull request.
 
 ---
 
