@@ -88,7 +88,10 @@ const FONTS = (
         }
    ======================================================================== */
 
-const API_BASE_URL = "https://ragarator-api.onrender.com/api";
+// Base URL for the backend API. Set VITE_API_BASE_URL at build time
+// (see frontend/.env.production). Falls back to "/api", which the Vite dev
+// server proxies to the local backend on 127.0.0.1:8000.
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/+$/, "");
 const USE_MOCK_API = false;
 
 const STAGE_META = {
