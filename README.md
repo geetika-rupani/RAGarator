@@ -516,6 +516,19 @@ npm run dev
 
 ---
 
+## RAGarator V2 (in development)
+
+V2 is being built alongside V1 in `backend/app/v2/` and is served under `/api/v2`. V1 endpoints are unchanged.
+
+```bash
+cd backend
+alembic upgrade head          # create the V2 database (SQLite by default)
+uvicorn app.main:app --reload
+# V2 health check: http://localhost:8000/api/v2/health
+```
+
+Set `DATABASE_URL` to use Postgres instead of the default SQLite file. See `backend/.env.example` and `backend/alembic/README`.
+
 ## Testing
 
 Run backend tests from the `backend` directory:
