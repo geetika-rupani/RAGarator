@@ -177,3 +177,5 @@
 # RAGarator uploaded documents
 backend/uploads/*
 !backend/uploads/.gitkeep
+# RAGarator V2 local SQLite database
+backend/*.db
